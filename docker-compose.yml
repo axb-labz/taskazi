@@ -1,0 +1,21 @@
+# Start the board with: docker compose up --build
+# Open http://127.0.0.1:4179. The port is published on this machine's loopback address only.
+# The board lives in the taskazi-data volume. docs/OPERATIONS.md explains how to back it up.
+name: taskazi
+
+services:
+  taskazi:
+    build: .
+    image: taskazi:local
+    ports:
+      - "127.0.0.1:4179:4179"
+    environment:
+      # Set to the address of the source you run, if you run a modified copy (see docs/OPERATIONS.md).
+      TASKAZI_SOURCE_URL: ${TASKAZI_SOURCE_URL:-}
+    volumes:
+      - taskazi-data:/data
+    restart: unless-stopped
+
+volumes:
+  taskazi-data:
+    name: taskazi-data

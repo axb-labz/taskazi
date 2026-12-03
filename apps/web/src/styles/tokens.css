@@ -1,0 +1,81 @@
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --tz-canvas: #ffffff;
+  --tz-surface: #ffffff;
+  --tz-surface-muted: #f1f1ef;
+  --tz-ink: #000000;
+  --tz-muted: #5a5a5a;
+  --tz-border: #d2d2d0;
+  --tz-border-soft: #e8e8e6;
+  --tz-primary: #000000;
+  --tz-on-primary: #ffffff;
+  --tz-primary-hover: #262626;
+  --tz-primary-soft: #efefed;
+  --tz-urgent: #e2231a;
+  --tz-urgent-soft: #fde9e7;
+  --tz-on-urgent: #ffffff;
+
+  --tz-colour-wheel: conic-gradient(#e5483a, #f5b83d, #62b75a, #3b8fd9, #8a5cd6, #e5483a);
+  --tz-warning: #000000;
+  --tz-warning-soft: #ececea;
+  --tz-success: #000000;
+  --tz-focus: #5a5a5a;
+
+  --tz-hue-slate: #5d6470;
+  --tz-hue-brown: #7a5a44;
+  --tz-hue-red: #d4182c;
+  --tz-hue-pink: #c4339a;
+  --tz-hue-violet: #7b3fb5;
+  --tz-hue-blue: #2c64d4;
+  --tz-hue-teal: #0d8077;
+  --tz-hue-green: #2f8a4a;
+  --tz-hue-yellow: #d9a400;
+  --tz-hue-orange: #e0631a;
+
+  --tz-orange-text: #a24a0a;
+  --tz-shadow-sm: none;
+  --tz-shadow-md: none;
+  --tz-radius-sm: 0px;
+  --tz-radius-md: 0px;
+  --tz-radius-lg: 0px;
+  --tz-font: "Instrument Sans Variable", "Fira Sans", ui-sans-serif, system-ui, sans-serif;
+  --tz-font-display: "Archivo Variable", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --tz-space-1: 4px;
+  --tz-space-2: 8px;
+  --tz-space-3: 12px;
+  --tz-space-4: 16px;
+  --tz-space-6: 24px;
+  --tz-space-8: 32px;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --tz-canvas: #0c0c0c;
+  --tz-surface: #0c0c0c;
+  --tz-surface-muted: #171717;
+  --tz-ink: #f4f4f4;
+  --tz-muted: #a6a6a6;
+  --tz-border: #353535;
+  --tz-border-soft: #2a2a2a;
+  --tz-primary: #f4f4f4;
+  --tz-on-primary: #0c0c0c;
+  --tz-primary-hover: #d6d6d6;
+  --tz-primary-soft: #1d1d1d;
+  --tz-urgent: #f0403a;
+  --tz-urgent-soft: #3a1714;
+  --tz-warning: #f4f4f4;
+  --tz-warning-soft: #1d1d1d;
+  --tz-success: #f4f4f4;
+  --tz-focus: #a6a6a6;
+  --tz-hue-slate: #a4acb8;
+  --tz-hue-brown: #c49a7c;
+  --tz-hue-red: #f0403a;
+  --tz-hue-pink: #f07ac4;
+  --tz-hue-violet: #b996f0;
+  --tz-hue-blue: #7fa9ff;
+  --tz-hue-teal: #4fd0bf;
+  --tz-hue-green: #7fcf8e;
+  --tz-hue-yellow: #f5cf4a;
+  --tz-hue-orange: #ff9a5c;
+  --tz-orange-text: #ffb27f;
+}

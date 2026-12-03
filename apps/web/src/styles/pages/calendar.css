@@ -1,0 +1,59 @@
+.tone-planned,
+.stage-inbox {
+  --tone: var(--tz-hue-slate);
+  --bar-bg: color-mix(in srgb, var(--tz-hue-slate) 12%, var(--tz-surface));
+  --bar-ink: var(--tz-ink);
+  --bar-border: color-mix(in srgb, var(--tz-hue-slate) 45%, var(--tz-surface));
+}
+
+.tone-ready,
+.stage-ready {
+  --tone: var(--tz-hue-blue);
+  --bar-bg: color-mix(in srgb, var(--tz-hue-blue) 12%, var(--tz-surface));
+  --bar-ink: var(--tz-ink);
+  --bar-border: color-mix(in srgb, var(--tz-hue-blue) 45%, var(--tz-surface));
+}
+.tone-progress,
+.stage-in_progress {
+  --tone: var(--tz-hue-teal);
+  --bar-bg: var(--tz-hue-teal);
+  --bar-ink: var(--tz-surface);
+  --bar-border: var(--tz-hue-teal);
+}
+.tone-review,
+.stage-review {
+  --tone: var(--tz-hue-yellow);
+  --bar-bg: color-mix(in srgb, var(--tz-hue-yellow) 18%, var(--tz-surface));
+  --bar-ink: var(--tz-ink);
+  --bar-border: var(--tz-hue-yellow);
+}
+.tone-blocked,
+.stage-blocked {
+  --tone: var(--tz-hue-red);
+  --bar-bg: color-mix(in srgb, var(--tz-hue-red) 14%, var(--tz-surface));
+  --bar-ink: var(--tz-ink);
+  --bar-border: var(--tz-hue-red);
+}
+.tone-overdue {
+  --tone: var(--tz-urgent);
+  --bar-bg: var(--tz-surface);
+  --bar-ink: var(--tz-ink);
+  --bar-border: var(--tz-urgent);
+}
+.tone-done {
+  --tone: var(--tz-hue-green);
+  --bar-bg: color-mix(in srgb, var(--tz-hue-green) 12%, var(--tz-surface));
+  --bar-ink: var(--tz-muted);
+  --bar-border: transparent;
+}
+.gantt-bar.tone-done .gantt-bar-text {
+  text-decoration: line-through;
+}
+.gantt-bar.tone-overdue,
+.gantt-bar.tone-blocked {
+  box-shadow: inset 3px 0 0 var(--tz-urgent);
+}
+.gantt-bar.is-milestone.tone-overdue,
+.gantt-bar.is-milestone.tone-blocked {
+  box-shadow: none;
+}

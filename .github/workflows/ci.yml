@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - name: Check dependency advisories
+        run: npm audit --audit-level=moderate
+      - name: Format, lint, types, tests and build
+        run: npm run verify
+      - name: Strict unused TypeScript check
+        run: npx tsc --noEmit --noUnusedLocals --noUnusedParameters -p tsconfig.json
+      - name: Generate third-party notice inventory
+        run: npm run notices
+      - name: Tests with coverage floors
+        run: npm run test:coverage
+
+  e2e:
+    name: End-to-end (Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - name: Keep the report if a check failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+  container:
+    name: Container image
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t taskazi:ci .
+      - name: Start it and check the API answers
+        run: |
+          docker run -d --name taskazi -p 127.0.0.1:4179:4179 taskazi:ci
+          for attempt in $(seq 1 30); do
+            if curl -fs http://127.0.0.1:4179/api/version; then break; fi
+            sleep 2
+          done
+          curl -fs http://127.0.0.1:4179/api/version
+          curl -fs http://127.0.0.1:4179/api/about
+          curl -fs -o /dev/null -D - http://127.0.0.1:4179/ | grep -i "content-security-policy"
+      - name: Show the logs if anything failed
+        if: failure()
+        run: docker logs taskazi

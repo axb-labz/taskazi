@@ -1,0 +1,10 @@
+# Text files use LF endings in the repository, whatever platform they were edited on.
+* text=auto eol=lf
+# Fonts, images and database files are binary.
+*.woff2 binary
+*.woff binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.sqlite binary
+*.tgz binary
