@@ -1,14 +1,14 @@
 # Taskazi in one container: the API and the built web app on port 4179, with the board kept in /data.
 # Stage 1 builds the web app with every dependency. Stage 2 keeps only what the server needs to run.
 
-FROM node:24-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM node:24-alpine AS runtime
+FROM node:25-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \
